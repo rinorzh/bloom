@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bloom KS — Ballona të Dekoruara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blush: #f5c6d0;
+    --rose: #e8829a;
+    --deep: #c45c78;
+    --cream: #fdf6f0;
+    --ivory: #fff9f5;
+    --dark: #2a1a1f;
+    --mauve: #8b5a6a;
+    --gold: #d4a853;
+    --soft: #fce8ee;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* Floating balloons background */
+  .balloon-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .balloon-bg span {
+    position: absolute;
+    bottom: -120px;
+    border-radius: 50%;
+    opacity: 0.06;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.06; }
+    90% { opacity: 0.04; }
+    100% { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(12px);
+    background: rgba(253,246,240,0.85);
+    border-bottom: 1px solid rgba(232,130,154,0.15);
+    transition: all 0.3s;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--deep);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-logo span {
+    color: var(--gold);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--mauve);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--deep); }
+
+  .nav-cta {
+    background: var(--deep);
+    color: white !important;
+    padding: 10px 22px;
+    border-radius: 50px;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--rose) !important; transform: scale(1.04); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 5% 80px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: -10%;
+    width: 70%;
+    height: 80%;
+    background: radial-gradient(ellipse, rgba(245,198,208,0.35) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    right: -10%;
+    width: 60%;
+    height: 70%;
+    background: radial-gradient(ellipse, rgba(212,168,83,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--soft);
+    color: var(--deep);
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    border: 1px solid rgba(232,130,154,0.3);
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1.08;
+    color: var(--dark);
+    margin-bottom: 10px;
+    animation: fadeDown 0.8s ease 0.15s both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--deep);
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--mauve);
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    margin-bottom: 40px;
+    animation: fadeDown 0.8s ease 0.3s both;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeDown 0.8s ease 0.45s both;
+  }
+
+  .btn-primary {
+    background: var(--deep);
+    color: white;
+    padding: 16px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.25s;
+    box-shadow: 0 8px 30px rgba(196,92,120,0.3);
+  }
+
+  .btn-primary:hover {
+    background: var(--rose);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(196,92,120,0.4);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--deep);
+    padding: 16px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border: 2px solid var(--rose);
+    transition: all 0.25s;
+  }
+
+  .btn-secondary:hover {
+    background: var(--soft);
+    transform: translateY(-2px);
+  }
+
+  /* Floating balloon decorations in hero */
+  .float-balloon {
+    position: absolute;
+    font-size: 3rem;
+    opacity: 0.15;
+    animation: gentleFloat 4s ease-in-out infinite;
+  }
+
+  .float-balloon:nth-child(1) { top: 15%; left: 8%; animation-delay: 0s; font-size: 4rem; }
+  .float-balloon:nth-child(2) { top: 25%; right: 6%; animation-delay: 1s; font-size: 2.5rem; }
+  .float-balloon:nth-child(3) { bottom: 20%; left: 12%; animation-delay: 2s; font-size: 2rem; }
+  .float-balloon:nth-child(4) { bottom: 30%; right: 10%; animation-delay: 0.5s; font-size: 3.5rem; }
+
+  @keyframes gentleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* STATS */
+  .stats {
+    background: white;
+    padding: 60px 5%;
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(232,130,154,0.1);
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: var(--deep);
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--mauve);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 6px;
+    display: block;
+  }
+
+  /* SERVICES */
+  .services {
+    padding: 100px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--deep);
+  }
+
+  .section-desc {
+    color: var(--mauve);
+    font-weight: 300;
+    font-size: 1.05rem;
+    max-width: 500px;
+    line-height: 1.7;
+    margin-bottom: 60px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .service-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid rgba(232,130,154,0.1);
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(196,92,120,0.12);
+  }
+
+  .service-icon {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--dark);
+    margin-bottom: 12px;
+  }
+
+  .service-card p {
+    color: var(--mauve);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* OCCASIONS */
+  .occasions {
+    background: var(--soft);
+    padding: 100px 5%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .occasions-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .occasions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 60px;
+  }
+
+  @media (min-width: 768px) {
+    .occasions-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .occasion-item {
+    background: white;
+    border-radius: 16px;
+    padding: 32px 20px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: default;
+    border: 2px solid transparent;
+  }
+
+  .occasion-item:hover {
+    border-color: var(--rose);
+    transform: scale(1.04);
+    box-shadow: 0 10px 30px rgba(232,130,154,0.15);
+  }
+
+  .occasion-item .icon {
+    font-size: 2.5rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .occasion-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+
+  .occasion-item p {
+    font-size: 0.8rem;
+    color: var(--mauve);
+    font-weight: 300;
+  }
+
+  /* GALLERY */
+  .gallery {
+    padding: 100px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 14px;
+    margin-top: 60px;
+  }
+
+  .gallery-item {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    background: var(--soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    transition: transform 0.3s;
+    cursor: pointer;
+  }
+
+  .gallery-item:hover { transform: scale(1.02); }
+  .gallery-item.tall { grid-row: span 2; min-height: 420px; }
+
+  .gallery-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--soft) 0%, var(--blush) 100%);
+    padding: 20px;
+  }
+
+  .gallery-placeholder .g-icon { font-size: 3rem; opacity: 0.5; }
+  .gallery-placeholder .g-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    color: var(--mauve);
+    text-align: center;
+  }
+
+  .gallery-item:nth-child(2) .gallery-placeholder {
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+  }
+  .gallery-item:nth-child(3) .gallery-placeholder {
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+  }
+  .gallery-item:nth-child(4) .gallery-placeholder {
+    background: linear-gradient(135deg, #fce8f0, #f9d0df);
+  }
+  .gallery-item:nth-child(5) .gallery-placeholder {
+    background: linear-gradient(135deg, #f0e8fc, #e0cdf8);
+  }
+  .gallery-item:nth-child(6) .gallery-placeholder {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+  }
+
+  .gallery-cta {
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  /* PROCESS */
+  .process {
+    background: var(--dark);
+    color: white;
+    padding: 100px 5%;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .process::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -20%;
+    width: 80%;
+    height: 120%;
+    background: radial-gradient(ellipse, rgba(245,198,208,0.06) 0%, transparent 60%);
+  }
+
+  .process-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .process .section-label { color: var(--rose); }
+  .process .section-title { color: white; }
+  .process .section-desc { color: rgba(255,255,255,0.5); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .step {
+    padding: 40px 30px;
+    position: relative;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.3s;
+  }
+
+  .step:hover { background: rgba(245,198,208,0.05); }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: rgba(255,255,255,0.08);
+    line-height: 1;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .step h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    color: white;
+  }
+
+  .step p {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    padding: 100px 5%;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .testimonial {
+    background: white;
+    border-radius: 20px;
+    padding: 36px 32px;
+    border: 1px solid rgba(232,130,154,0.12);
+    position: relative;
+  }
+
+  .testimonial::before {
+    content: '"';
+    position: absolute;
+    top: 20px; right: 28px;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--blush);
+    line-height: 1;
+  }
+
+  .testimonial p {
+    color: var(--mauve);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .author-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    background: var(--soft);
+  }
+
+  .author-info strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--dark);
+  }
+
+  .author-info span {
+    font-size: 0.78rem;
+    color: var(--mauve);
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+  }
+
+  /* CONTACT */
+  .contact {
+    background: linear-gradient(135deg, var(--soft) 0%, var(--blush) 100%);
+    padding: 100px 5%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .contact .section-title { color: var(--dark); }
+  .contact .section-desc {
+    max-width: 100%;
+    color: var(--mauve);
+    margin: 0 auto 50px;
+  }
+
+  .contact-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 50px;
+  }
+
+  .contact-card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    border: 1px solid rgba(232,130,154,0.15);
+    transition: all 0.3s;
+    text-decoration: none;
+    display: block;
+  }
+
+  .contact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(196,92,120,0.15);
+  }
+
+  .contact-card .cc-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+  .contact-card .cc-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--mauve);
+    margin-bottom: 4px;
+    display: block;
+  }
+  .contact-card .cc-val {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--dark);
+  }
+
+  .insta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: white;
+    padding: 16px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.25s;
+    box-shadow: 0 8px 30px rgba(220,39,67,0.3);
+  }
+
+  .insta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(220,39,67,0.4);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.4);
+    padding: 40px 5%;
+    text-align: center;
+    font-size: 0.85rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  footer .footer-logo span { color: var(--rose); }
+
+  footer p { margin-top: 8px; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 16px 4%; }
+    .nav-links { display: none; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item.tall { grid-row: span 1; min-height: 200px; }
+    .occasions-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating background balloons -->
+<div class="balloon-bg" id="balloonBg"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">The <span>Bloom</span> KS</div>
+  <ul class="nav-links">
+    <li><a href="#sherbime">Shërbimet</a></li>
+    <li><a href="#raste">Rastet</a></li>
+    <li><a href="#procesi">Procesi</a></li>
+    <li><a href="#kontakt" class="nav-cta">Na Kontakto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="float-balloon">🎈</div>
+  <div class="float-balloon">🌸</div>
+  <div class="float-balloon">🎀</div>
+  <div class="float-balloon">✨</div>
+
+  <div class="hero-content">
+    <div class="hero-badge">🎈 Kosovë &nbsp;·&nbsp; Dekorime Premium</div>
+    <h1>Bëje çdo<br>moment <em>magjik</em></h1>
+    <p class="hero-sub">Ballona të dekoruara dhe lule për çdo rast të veçantë.<br>Ne sjellim gëzim, ju shijoni momentet.</p>
+    <div class="hero-btns">
+      <a href="#kontakt" class="btn-primary">🎉 Porosit Tani</a>
+      <a href="#sherbime" class="btn-secondary">Shiko Shërbimet</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <span class="stat-num">500+</span>
+    <span class="stat-label">Evente të Dekoruara</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">100%</span>
+    <span class="stat-label">Klientë të Kënaqur</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">24h</span>
+    <span class="stat-label">Dorëzim i Shpejtë</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">4+</span>
+    <span class="stat-label">Vjet Eksperiencë</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="sherbime">
+  <div class="section-label">✦ Çfarë Ofrojmë</div>
+  <h2 class="section-title">Shërbime me <em>zemër</em></h2>
+  <p class="section-desc">Çdo dekorim bëhet me dashuri dhe kujdes. Ne kemi zgjidhje për çdo buxhet dhe çdo rast.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">🎈</span>
+      <h3>Ballona Helium</h3>
+      <p>Ballona cilësore të mbushura me helium, të disponueshme në çdo ngjyrë dhe madhësi. Perfekte si dekorim individual ose si buqetë.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🌸</span>
+      <h3>Ballona me Lule</h3>
+      <p>Kombinimi i bukur i ballonave me lule të freskëta ose artificiale. Krijojmë rregullime unike që mbesin në kujtesë.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🎪</span>
+      <h3>Harka & Kolonade</h3>
+      <p>Harka madhështore dhe kolonade ballonash për pritje, dasma dhe evente korporative. Çdo hyrje bëhet spektakël.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🎁</span>
+      <h3>Dekorime Personale</h3>
+      <p>Ballona me emra, foto, apo mesazhe personale. Bëni një surprizë të paharrueshme me emrin e të dashurit tuaj.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🏠</span>
+      <h3>Dekorim në Shtëpi</h3>
+      <p>Vijmë tek ju! Dekorojmë sallën, dhomën ose oborrin tuaj me kujdes profesional dhe shpejtësi.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🎂</span>
+      <h3>Paketa Ditëlindjesh</h3>
+      <p>Paketa kompletë për ditëlindje — tema, ngjyra dhe dekorime të koordinuara që krijojnë atmosferën perfekte.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OCCASIONS -->
+<section class="occasions" id="raste">
+  <div class="occasions-inner">
+    <div class="section-label">✦ Rastet Tona</div>
+    <h2 class="section-title">Për çdo <em>festë</em></h2>
+    <p class="section-desc">Nga ditëlindjet e vogla te dasmat madhështore — ne kemi dekorimin e duhur.</p>
+
+    <div class="occasions-grid">
+      <div class="occasion-item">
+        <span class="icon">🎂</span>
+        <h4>Ditëlindje</h4>
+        <p>Çdo moshë, çdo temë</p>
+      </div>
+      <div class="occasion-item">
+        <span class="icon">💍</span>
+        <h4>Dasmë</h4>
+        <p>Ditën tuaj të madhe</p>
+      </div>
+      <div class="occasion-item">
+        <span class="icon">👶</span>
+        <h4>Baby Shower</h4>
+        <p>Mirë se vjen bebja</p>
+      </div>
+      <div class="occasion-item">
+        <span class="icon">🎓</span>
+        <h4>Diplomim</h4>
+        <p>Festoni arritjet</p>
+      </div>
+      <div class="occasion-item">
+        <span class="icon">💕</span>
+        <h4>Propozim</h4>
+        <p>Momenti perfekt</p>
+      </div>
+      <div class="occasion-item">
+        <span class="icon">🏢</span>
+        <h4>Korporative</h4>
+        <p>Evente biznesi</p>
+      </div>
+      <div class="occasion-item">
+        <span class="icon">🌟</span>
+        <h4>Surprizë</h4>
+        <p>Çdo rast veçantë</p>
+      </div>
+      <div class="occasion-item">
+        <span class="icon">🎉</span>
+        <h4>Festë Fëmijësh</h4>
+        <p>Gëzim e ngjyra</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="galeri">
+  <div class="section-label">✦ Galeria Jonë</div>
+  <h2 class="section-title">Punë e <em>vërtetë</em></h2>
+  <p class="section-desc">Shikoni disa nga dekoracionet tona. Secila është unike, e bërë me dashuri.</p>
+
+  <div class="gallery-grid">
+    <div class="gallery-item tall">
+      <div class="gallery-placeholder">
+        <span class="g-icon">🎈</span>
+        <span class="g-label">Harkë Ballonash<br>në Ngjyra Pastele</span>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <span class="g-icon">🌸</span>
+        <span class="g-label">Kolonadë me Lule</span>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <span class="g-icon">🎂</span>
+        <span class="g-label">Tavolinë Ditëlindjeje</span>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <span class="g-icon">✨</span>
+        <span class="g-label">Propozim Romantik</span>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <span class="g-icon">💐</span>
+        <span class="g-label">Balona me Lule të Freskëta</span>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <span class="g-icon">👶</span>
+        <span class="g-label">Dekorim Baby Shower</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="gallery-cta">
+    <a href="https://www.instagram.com/thebloom_ks" target="_blank" class="insta-btn">
+      📸 Shiko Më Shumë në Instagram
+    </a>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="procesi">
+  <div class="process-inner">
+    <div class="section-label">✦ Si Funksionon</div>
+    <h2 class="section-title">Procesi <em>ynë</em></h2>
+    <p class="section-desc">E thjeshtë, e shpejtë dhe pa stres. Ju fokusoheni tek festa, ne kujdesemi për gjithçka tjetër.</p>
+
+    <div class="process-steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <h4>Na Kontaktoni</h4>
+        <p>Dërgoni mesazh nëpërmjet Instagram ose telefonit. Tregoni datën, rastin dhe preferencat tuaja.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <h4>Planifikojmë Bashkë</h4>
+        <p>Krijojmë konceptin e dekorimit sipas dëshirave tuaja — ngjyrat, stili, buxheti.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <h4>Konfirmojmë</h4>
+        <p>Konfirmoni porosinë me avans dhe sigurohuni se data juaj është rezervuar.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">04</span>
+        <h4>Gëzohuni!</h4>
+        <p>Ne arrijmë, dekorojmë dhe largohemi — ju gjeni një hapësirë të transformuar dhe magjike.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-label">✦ Çfarë Thonë Klientët</div>
+  <h2 class="section-title">Fjalë nga <em>zemra</em></h2>
+
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>The Bloom KS e ktheu ditëlindjen e vajzës sime në një ëndërr. Balloonat ishin mahnitëse dhe puna shumë profesionale. Do t'i rekomandoj gjithherë!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👩</div>
+        <div class="author-info">
+          <strong>Arta M.</strong>
+          <span>Prishtinë</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>E propozova fejesen time me ndihmën e tyre dhe ishte perfekte! Harka e ballonave dhe lulet ishin saktësisht siç e imagjinovam. Faleminderit shumë!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👨</div>
+        <div class="author-info">
+          <strong>Driton K.</strong>
+          <span>Prizren</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>Baby shower-i u organizua bukur falë dekorimit të The Bloom. Çmimi i arsyeshëm dhe shërbimi shumë miqësor. E rekomandoj pa hezitim!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">🤰</div>
+        <div class="author-info">
+          <strong>Fjolla B.</strong>
+          <span>Ferizaj</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="kontakt">
+  <div class="contact-inner">
+    <div class="section-label">✦ Na Gjeni Lehtë</div>
+    <h2 class="section-title">Le të <em>bisedojmë</em></h2>
+    <p class="section-desc">Jeni gati për të bërë festën tuaj të paharrueshme? Na shkruani dhe ndërtojmë diçka të bukur bashkë.</p>
+
+    <div class="contact-cards">
+      <a href="https://www.instagram.com/thebloom_ks" target="_blank" class="contact-card">
+        <span class="cc-icon">📸</span>
+        <span class="cc-label">Instagram</span>
+        <span class="cc-val">@thebloom_ks</span>
+      </a>
+      <a href="viber://chat?number=" class="contact-card">
+        <span class="cc-icon">📱</span>
+        <span class="cc-label">Telefon / Viber</span>
+        <span class="cc-val">Na Kontakto</span>
+      </a>
+      <div class="contact-card">
+        <span class="cc-icon">📍</span>
+        <span class="cc-label">Vendndodhja</span>
+        <span class="cc-val">Kosovë</span>
+      </div>
+    </div>
+
+    <a href="https://www.instagram.com/thebloom_ks" target="_blank" class="insta-btn">
+      💬 Dërgoni Mesazh në Instagram
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">The <span>Bloom</span> KS</span>
+  <p>Ballona të Dekoruara · Kosovë 🇽🇰</p>
+  <p style="margin-top:14px">© 2025 The Bloom KS. Të gjitha të drejtat e rezervuara.</p>
+</footer>
+
+<script>
+// Generate floating balloon background
+const bg = document.getElementById('balloonBg');
+const colors = ['#f5c6d0','#e8829a','#d4a853','#c45c78','#f9d0df','#e0cdf8'];
+const emojis = ['🎈','🌸','✨','🎀','💕','🌺'];
+
+for (let i = 0; i < 18; i++) {
+  const span = document.createElement('span');
+  const size = 40 + Math.random() * 80;
+  span.style.cssText = `
+    left: ${Math.random() * 100}%;
+    width: ${size}px;
+    height: ${size}px;
+    background: ${colors[Math.floor(Math.random() * colors.length)]};
+    animation-duration: ${12 + Math.random() * 15}s;
+    animation-delay: ${Math.random() * 10}s;
+  `;
+  bg.appendChild(span);
+}
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.service-card, .occasion-item, .testimonial, .step, .gallery-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
